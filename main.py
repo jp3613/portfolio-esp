@@ -1,21 +1,38 @@
 # Import
-from flask import Flask, render_template,request, redirect
-
-
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
+
 # Página de contenidos en ejecución
-@app.route('/')
+@app.route("/")
 def index():
-    return render_template('index.html')
+    return render_template("index.html")
 
 
-# Habilidades dinámicas
-@app.route('/', methods=['POST'])
+# Habilidades dinámicas y formulario
+@app.route("/", methods=["POST"])
 def process_form():
-    button_python = request.form.get('button_python')
-    return render_template('index.html', button_python=button_python)
+    # Botones de habilidades
+    button_python = request.form.get("button_python")
+    button_discord = request.form.get("button_discord")
+    button_html = request.form.get("button_html")
+    button_db = request.form.get("button_db")
+
+    # Formulario de comentarios (se guarda en variables)
+    email = request.form.get("email")
+    text = request.form.get("text")
+    if email and text:
+        print("Correo:", email)
+        print("Comentario:", text)
+
+    return render_template(
+        "index.html",
+        button_python=button_python,
+        button_discord=button_discord,
+        button_html=button_html,
+        button_db=button_db,
+    )
 
 
 if __name__ == "__main__":
